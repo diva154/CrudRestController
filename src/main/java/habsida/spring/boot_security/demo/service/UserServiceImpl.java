@@ -69,12 +69,6 @@ public class UserServiceImpl implements UserService {
         userRepository.save(existingUser);
     }
 
-    @Override
-    @Transactional
-    public void deleteUser(Long id) {
-        userRepository.deleteById(id);
-    }
-
     private Set<Role> resolveRoles(List<Long> roleIds) {
         Set<Role> roles = new HashSet<>();
         if (roleIds != null && !roleIds.isEmpty()) {

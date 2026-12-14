@@ -18,7 +18,7 @@ public interface UserService {
 
         void deleteUser(Long id);
 
-        Optional<User> findByEmail(String email);
+    Optional<User> findByEmail(String email);
         List<Role> getAllRoles();
         Set<Role> getRolesByIds(List<Long> roleIds);
 
