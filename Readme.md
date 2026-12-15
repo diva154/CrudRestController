@@ -1,75 +1,71 @@
-# Spring Boot Security & Bootstrap CRUD Application
+# Spring Boot Security, REST Controllers & JavaScript Fetch API
 
-A role-based web application built with Spring Boot, Spring Security, and [Bootstrap](https://getbootstrap.com/docs/5.1/getting-started/introduction/). The application supports user authentication, role-based access control (`ADMIN` and `USER`), and full CRUD operations for managing users through a responsive Bootstrap interface.
+A full-stack web application built with **Spring Boot**, **Spring Security**, **Spring Data JPA**, and a **JavaScript Fetch API** frontend. It provides role-based authentication (`ROLE_ADMIN` and `ROLE_USER`) and asynchronous user management (`Create`, `Read`, `Update`, `Delete`) without full page reloads.
 
-## About Bootstrap Integration
+---
 
-[Bootstrap](https://getbootstrap.com/docs/5.1/getting-started/introduction/) is a front-end framework offering pre-designed HTML, CSS, and JavaScript components for building responsive, consistent user interfaces across desktops, tablets, and mobile devices. Key capabilities used in this application include:
+## Project Description
 
-* **Responsive Grid & Layout Utilities:** Adapts application pages across screen sizes using rows, columns, and spacing utilities.
-* **Pre-Styled UI Components:** Provides ready-to-use navigation bars, tabs, tables, forms, buttons, and modals for creating, editing, and deleting user records without building styles from scratch.
-* **Customization & Cross-Browser Consistency:** Maintains uniform visual styling and behavior across browsers while allowing tailored layout adjustments.
+This application implements a multi-tier web architecture where backend REST controllers serve and mutate JSON data while a browser-side JavaScript layer dynamically renders tables, dropdowns, and Bootstrap modals using the Fetch API:
 
-For reference, see the [Official Bootstrap Documentation](https://getbootstrap.com/docs/5.1/getting-started/introduction/) and the [GitHub Bootstrap Repository](https://github.com/twbs/bootstrap).
+- **Role-Based Access Control (Spring Security):**
+    - Users with `ROLE_ADMIN` can access `/admin` and all `/api/admin/**` endpoints, as well as view their own profile via `/user` and `/api/user`.
+    - Users with `ROLE_USER` can access `/user` and `/api/user`.
+    - Passwords are stored securely using **BCrypt** password encoding.
+- **RESTful API Endpoints:**
+    - `GET /api/user` — Returns the currently authenticated user's profile.
+    - `GET /api/admin/users` — Returns all users.
+    - `GET /api/admin/users/{id}` — Returns a single user by ID.
+    - `GET /api/admin/roles` — Returns all available roles.
+    - `POST /api/admin/users` — Creates a new user with assigned roles.
+    - `PUT /api/admin/users/{id}` — Updates an existing user's details and roles.
+    - `DELETE /api/admin/users/{id}` — Deletes a user by ID.
+- **Asynchronous Frontend (Fetch API & Bootstrap 5):**
+    - `src/main/resources/static/js/admin.js` and `src/main/resources/static/js/user.js` fetch JSON data asynchronously and update the DOM (`#usersTableBody`, `#userTableBody`, `#editUserModal`, `#deleteUserModal`, and `#newUserForm`) without reloading the page.
+
+---
 
 ## Technologies Used
 
-* **Java 17+**
-* **Spring Boot** (Spring Web, Spring Security, Spring Data JPA)
-* **Hibernate** (ORM)
-* **MySQL** (Relational Database)
-* **Thymeleaf** (Server-side template engine with Spring Security extras)
-* **Bootstrap** (Responsive UI components, modals, tabs, and layout styling)
-* **Maven** (Dependency management and build tool)
+- **Backend:** Java 17+, Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate
+- **Database:** MySQL
+- **Frontend:** HTML5, Bootstrap 5.3.3, Thymeleaf, JavaScript (ES6+ Fetch API)
+- **Build & Tooling:** Maven, IntelliJ IDEA, Git
 
-## Prerequisites
-
-Before running the application, make sure you have the following installed:
-
-* JDK 17 or higher
-* Maven 3.8+
-* MySQL Server
+---
 
 ## Run Instructions
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/diva154/Springboot-security-bootstrap-crud.git
-cd SpringBootSecurity
-
+git clone <https://github.com/diva154/CrudRestController.git>
+cd <CrudRestController>
 ```
 
-### 2. Configure the Database & Environment Variables
+### 2. Configure MySQL & Environment Variables
 
-Create a MySQL database (e.g., `db_demo`) and set the required environment variables (or configure them in your `application.properties` / IDE run configuration):
+Create a MySQL database (for example, `db_demo`):
 
-```properties
-DB_URL=jdbc:mysql://localhost:3306/db_demo
-DB_USERNAME=DB_USERNAME
-DB_PASSWORD=DB_PASSWORD
-
+```sql
+CREATE DATABASE db_demo;
 ```
 
-### 3. Build and Run the Application
+Configure your database connection properties (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) and any initial user seed environment variables in `src/main/resources/application.properties` or in your IDE/system environment variables.
 
-Run the application using Maven:
+### 3. Run the Application
+
+Run using Maven Wrapper from the project root:
 
 ```bash
-mvn spring-boot:run
-
+./mvnw spring-boot:run
 ```
 
-Alternatively, open the project in **IntelliJ IDEA**, allow Maven to resolve dependencies, and run the main application class (`SpringBootSecurityDemoApplication`).
+*(On Windows, you can also run `mvnw.cmd spring-boot:run` or launch the main Spring Boot application class directly in IntelliJ IDEA.)*
 
-### 4. Access the Application
+### 4. Open in Browser
 
-Open your browser and navigate to:
-
-```text
-http://localhost:8080/login
-
-```
-
-Authenticate at the login page using the credentials configured via the AdminPassword (ADMIN) or UserPassword (USER) environment variables. Once signed in, USER accounts can view their profile details,
-while ADMIN accounts gain full access to the user management dashboard to create, edit, and remove users.
+1. Navigate to `http://localhost:8080/login`.
+2. Sign in with an Admin or User account:
+    - Admin panel: `http://localhost:8080/admin`
+    - User page: `http://localhost:8080/user`

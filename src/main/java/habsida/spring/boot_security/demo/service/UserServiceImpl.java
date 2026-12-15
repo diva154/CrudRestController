@@ -93,5 +93,11 @@ public class UserServiceImpl implements UserService {
     public Set<Role> getRolesByIds(List<Long> roleIds) {
         return resolveRoles(roleIds);
     }
+
+    @Override
+    @Transactional
+    public void deleteUser(Long id) {
+        userRepository.deleteById(id);
+    }
 }
 
