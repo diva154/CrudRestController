@@ -25,15 +25,6 @@ This application implements a multi-tier web architecture where backend REST con
 
 ---
 
-## Technologies Used
-
-- **Backend:** Java 17+, Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate
-- **Database:** MySQL
-- **Frontend:** HTML5, Bootstrap 5.3.3, Thymeleaf, JavaScript (ES6+ Fetch API)
-- **Build & Tooling:** Maven, IntelliJ IDEA, Git
-
----
-
 ```markdown
 # CrudRestController
 
