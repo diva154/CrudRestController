@@ -34,13 +34,34 @@ This application implements a multi-tier web architecture where backend REST con
 
 ---
 
+```markdown
+# CrudRestController
+
+A full-stack Spring Boot web application implementing role-based authentication and a RESTful user management API with dynamic JavaScript (Fetch API) UI updates—no full-page reloads on create, edit, or delete operations.
+
+## Technologies Used
+
+- **Java & Spring Boot** (Spring Web, Spring Security, Spring Data JPA)
+- **Hibernate ORM & MySQL** for relational persistence
+- **Thymeleaf & Bootstrap 5.3.3** for server-rendered views, modals, and layout
+- **JavaScript (Fetch API)** for asynchronous CRUD operations and DOM updates
+- **Maven** for build and dependency management
+
+## Prerequisites
+
+- **Java 17+** (matching your project's configured JDK)
+- **Maven** installed and available on your `PATH` (this repository does not include a Maven Wrapper / `mvnw`)
+- **MySQL** running locally
+- **Git**
+
 ## Run Instructions
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <https://github.com/diva154/CrudRestController.git>
-cd <CrudRestController>
+git clone [https://github.com/diva154/CrudRestController.git](https://github.com/diva154/CrudRestController.git)
+cd CrudRestController
+
 ```
 
 ### 2. Configure MySQL & Environment Variables
@@ -49,23 +70,59 @@ Create a MySQL database (for example, `db_demo`):
 
 ```sql
 CREATE DATABASE db_demo;
+
 ```
 
-Configure your database connection properties (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) and any initial user seed environment variables in `src/main/resources/application.properties` or in your IDE/system environment variables.
+Set the required environment variables before starting the application (do not commit real credentials to Git):
+
+| Variable | Required | Description | Example                               |
+| --- | --- | --- |---------------------------------------|
+| `DB_USERNAME` | Yes | MySQL database username | `root`                                |
+| `DB_PASSWORD` | Yes | MySQL database password | `password`                            |
+| `AdminPassword` | Yes | Seeded password for the `ADMIN` account | `admin_pass`                          |
+| `UserPassword` | Yes | Seeded password for the `USER` account | `admin_password`                      |
+| `DB_URL` | Optional | JDBC URL override if different from `application.properties` | `jdbc:mysql://localhost:3306/db_demo` |
 
 ### 3. Run the Application
 
-Run using Maven Wrapper from the project root:
+Run using Maven directly from the project root:
 
 ```bash
-./mvnw spring-boot:run
+mvn spring-boot:run
+
 ```
 
-*(On Windows, you can also run `mvnw.cmd spring-boot:run` or launch the main Spring Boot application class directly in IntelliJ IDEA.)*
+#### Setting Environment Variables by CMD / IDE
+
+**Windows (Command Prompt / CMD)**
+
+```cmd
+set DB_USERNAME=root
+set DB_PASSWORD=your_db_password
+set AdminPassword=admin_pass
+set UserPassword=user_pass
+mvn spring-boot:run
+
+```
+
+**macOS / Linux (Bash / Zsh)**
+
+```bash
+export DB_USERNAME="root"
+export DB_PASSWORD="your_db_password"
+export AdminPassword="admin_pass"
+export UserPassword="user_pass"
+mvn spring-boot:run
+
+```
+
+**IntelliJ IDEA**
+Open **Run → Edit Configurations**, add the variables to **Environment variables** (`DB_USERNAME=root;DB_PASSWORD=your_db_password;AdminPassword=admin_pass;UserPassword=user_pass`), and launch the main Spring Boot application class.
 
 ### 4. Open in Browser
 
 1. Navigate to `http://localhost:8080/login`.
 2. Sign in with an Admin or User account:
-    - Admin panel: `http://localhost:8080/admin`
-    - User page: `http://localhost:8080/user`
+* **Admin panel:** `http://localhost:8080/admin`
+* **User page:** `http://localhost:8080/user`
+

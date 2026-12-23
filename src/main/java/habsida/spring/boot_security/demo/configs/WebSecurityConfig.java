@@ -28,9 +28,9 @@ public class WebSecurityConfig {
                         //1. Login page without authentication
                         .requestMatchers("/login").permitAll()
                         // 2. Most specific rules first: Restrict /admin and all subpaths to ADMIN
-                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/admin", "/admin/**" , "/api/admin/**").hasRole("ADMIN")
                         // 3. Allow both USER and ADMIN to access /user and its subpaths
-                        .requestMatchers("/user", "/user/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/user", "/user/**", "/api/user/**").hasAnyRole("USER", "ADMIN")
                         // 4. All other endpoints require authentication
                         .anyRequest().authenticated()
                 )
